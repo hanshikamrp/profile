@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { View, Text, TouchableOpacity, Image, TextInput, ScrollView } from 'react-native';
+import { router } from 'expo-router';
+import { studentsList } from '../data/studentdata';
+
+export default function ViewStudents() {
+  const [search, setSearch] = useState('');
+
+  const filteredStudents = studentsList.filter(
+    (item) =>
+      item.name.toLowerCase().includes(search.toLowerCase()) ||
+      item.roll.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <ScrollView
+  style={{ flex: 1, backgroundColor: '#F2F6FC' }}
+  contentContainerStyle={{
+    padding: 40,
+    gap: 10,
+    backgroundColor: '#F2F6FC'
+  }}
+>
+      <Text style={{ fontSize: 18, fontWeight: 'bold' }}>Student List</Text>
+      <TextInput
+        placeholder="Search by Name or Roll No..."
+        value={search}
+        onChangeText={setSearch}
+        style={{ borderWidth: 1, padding: 8, borderRadius: 5 }}
+      />
+      {filteredStudents.map((item, index) => (
+        <TouchableOpacity
+          key={index}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}
+          onPress={() => router.push({ pathname: '/details', params: { ...item } })}
+        >
+          <Image source={{ uri: item.photo }} style={{ width: 45, height: 45, borderRadius: 22.5 }} />
+          <Text style={{ fontSize: 16, color: 'blue' }}>{item.name} ({item.roll})</Text>
+        </TouchableOpacity>
+      ))}
+    </ScrollView>
+  );
+}
