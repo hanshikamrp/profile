@@ -1,32 +1,31 @@
 import React, { useState } from 'react';
-import { studentsList } from '../data/studentdata';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Alert,
-} from 'react-native';
+import { View, Text,TextInput,  TouchableOpacity, StyleSheet, Alert,} from 'react-native';
 import { router } from 'expo-router';
 export default function StudentLogin() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const handleLogin = () => {
-  const student = studentsList.find(
-    (item) =>
-      item.username === username.trim() &&
-      item.password === password
-  );
-  if (student) {
-    router.push({
-      pathname: '/student-profile',
-      params: { roll: student.roll },
-    });
-  } else {
-    Alert.alert('Login Failed', 'Invalid username or password');
-  }
-};
+  const handleLogin = async () => {
+    try {
+      const response = await fetch('http://localhost:5000/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const student = await response.json();
+
+      if (response.ok) {
+        router.push({
+          pathname: '/student-profile',
+          params: { ...student },
+        });
+      } else {
+        Alert.alert('Login Failed', student.message || 'Invalid username or password');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Could not connect to server.');
+    }
+  };
       
 
   return (

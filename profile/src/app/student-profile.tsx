@@ -1,22 +1,13 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import {  View,  Text,  Image,  StyleSheet,  ScrollView,  TouchableOpacity,} from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { studentsList } from '../data/studentdata';
 
 export default function StudentProfile() {
   const { roll } = useLocalSearchParams<{ roll: string }>();
 
-  const student = studentsList.find(
-    (item) => item.roll === roll
-  );
+  const student =useLocalSearchParams<any>();
 
-  if (!student) {
+  if (!student || !student.name) {
     return (
       <View style={styles.container}>
         <Text>Student profile not found.</Text>
@@ -30,8 +21,14 @@ export default function StudentProfile() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.heading}>My Profile</Text>
-
+ 
       <View style={styles.card}>
+       {student.photo ? (
+        <Image
+      source={{uri:student.photo}}
+      style={{width:90,height:90,borderRadius:45,alignSelf:'center',marginBottom: 15, backgroundColor: '#ddd'}}
+       />
+       ) :null}
         <Text style={styles.label}>Name</Text>
         <Text style={styles.value}>{student.name}</Text>
 

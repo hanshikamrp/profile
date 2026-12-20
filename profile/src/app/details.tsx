@@ -15,14 +15,33 @@ export default function StudentDetails() {
 
   const changePhoto = async (useCamera: boolean) => {
     const result = useCamera
-      ? await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect: [1, 1] })
-      : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1] });
-    if (!result.canceled) setPhoto(result.assets[0].uri);
-  };
+      ? await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect: [1, 1],base64:true,quality:0.5 })
+      : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1],base64:true,quality:0.5 });
+    if (!result.canceled && result.assets[0].base64) {
+      setPhoto('data:image/jpeg;base64,${result.assets[0].base64}');
+  }};
 
-  const handleSave = () => {
-    // Later: send updated { photo, name, course, email, phone } to Node.js API
-    setIsEditing(false);
+  const handleSave = async () => {
+    try {
+      const response = await fetch(`http://localhost:5000/api/students/${params._id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          photo,
+          name,
+          course,
+          email,
+          phone,
+          username: name.trim().toLowerCase(),
+        }),
+      });
+
+      if (response.ok) {
+        setIsEditing(false);
+      }
+    } catch (error) {
+      console.error('Update error:', error);
+    }
   };
 
   return (
