@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { View, Text, TextInput, Button, Image, ScrollView, Alert } from 'react-native';
 import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
-import { studentsList } from '../data/studentdata';
 
-export default function AddStudent() {=
+export default function AddStudent() {
   const [photo, setPhoto] = useState('');
   const [name, setName] = useState('');
   const [roll, setRoll] = useState('');
@@ -14,29 +13,42 @@ export default function AddStudent() {=
 
   const pickImage = async (useCamera: boolean) => {
     const result = useCamera
-      ? await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect: [1, 1] })
-      : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1] });
-    if (!result.canceled) setPhoto(result.assets[0].uri);
+      ? await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect:[1,1] , base64:true,quality:0.5 })
+      : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect:[1,1],base64:true,quality:0.5 });
+    if (!result.canceled && result.assets[0].base64) {
+     setPhoto('data:image/jpeg;base64,'+ result.assets[0].base64);
   };
-
-  const saveStudent = () => {
+  };
+  const saveStudent = async () => {
     if (!name.trim() || !roll.trim()) {
       Alert.alert('Missing Info', 'Please enter at least Name and Roll No.');
       return;
     }
 
-    studentsList.push({
-      name,
-      roll,
-      course,
-      email,
-      phone,
-      photo: photo || 'https://via.placeholder.com/100',
-      username: name.trim().toLowerCase(),    
-    password: '1234', 
-    });
+    try {
+      const response = await fetch('http://localhost:5000/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          roll,
+          course,
+          email,
+          phone,
+          photo: photo || 'https://placeholder.com',
+          username: name.trim().toLowerCase(),
+          password: '1234',
+        }),
+      });
 
-    router.replace('/view');
+      if (!response.ok) {
+        throw new Error('Failed to save');
+      }
+
+      router.replace('/view');
+    } catch (error) {
+      Alert.alert('Error', 'Could not connect to server.');
+    }
   };
 
   return (
@@ -63,4 +75,4 @@ export default function AddStudent() {=
       <Button title="Save Student" onPress={saveStudent} />
     </ScrollView>
   );
-}
+  }
