@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Button, Image, ScrollView } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { View, Text, TextInput, Button, Image, ScrollView,Alert } from 'react-native';
+import { useLocalSearchParams,router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 
 export default function StudentDetails() {
@@ -18,10 +18,24 @@ export default function StudentDetails() {
       ? await ImagePicker.launchCameraAsync({ allowsEditing: true, aspect: [1, 1],base64:true,quality:0.5 })
       : await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1],base64:true,quality:0.5 });
     if (!result.canceled && result.assets[0].base64) {
-      setPhoto('data:image/jpeg;base64,${result.assets[0].base64}');
+      setPhoto(`data:image/jpeg;base64,${result.assets[0].base64}`);
   }};
 
   const handleSave = async () => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailPattern.test(email)) {
+  Alert.alert('Invalid Email', 'Please enter a valid email address.');
+  return;
+}
+
+const phonePattern = /^[0-9]{10}$/;
+if (!phonePattern.test(phone.trim())) {
+  Alert.alert(
+    'Invalid Phone Number',
+    'Please enter a valid 10-digit phone number.'
+  );
+  return;
+}
     try {
       const response = await fetch(`http://localhost:5000/api/students/${params._id}`, {
         method: 'PUT',
@@ -37,6 +51,7 @@ export default function StudentDetails() {
       });
 
       if (response.ok) {
+        router.setParams({name,course,email,phone,photo});
         setIsEditing(false);
       }
     } catch (error) {
@@ -66,7 +81,16 @@ export default function StudentDetails() {
           <TextInput value={email} onChangeText={setEmail} placeholder="Email" style={{ borderWidth: 1, padding: 8 }} />
           <TextInput value={phone} onChangeText={setPhone} placeholder="Phone" style={{ borderWidth: 1, padding: 8 }} />
           <Button title="Save Changes" onPress={handleSave} />
-          <Button title="Cancel" onPress={() => setIsEditing(false)} color="gray" />
+         <Button title="Cancel" onPress={() => {
+    setName(String(params.name || ''));
+    setCourse(String(params.course || ''));
+    setEmail(String(params.email || ''));
+    setPhone(String(params.phone || ''));
+    setPhoto(String(params.photo || ''));
+    setIsEditing(false);
+  }}
+  color="gray"
+/>
         </>
       ) : (
         <>

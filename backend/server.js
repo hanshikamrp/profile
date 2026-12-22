@@ -15,7 +15,7 @@ mongoose.connect('mongodb://127.0.0.1:27017/studentDB')
 const studentSchema = new mongoose.Schema({
   photo: String,
   name: String,
-  roll: String,
+  roll:{type:String,unique:true},
   course: String,
   email: String,
   phone: String,
@@ -40,6 +40,10 @@ app.get('/api/students', async (req, res) => {
 // Add a new student (for Add Student screen)
 app.post('/api/students', async (req, res) => {
   try {
+    const existing=await Student.findOne({roll:req.body.roll});
+    if(existing){
+      return res.status(400).json({message:'Roll no already exists'});
+    }
     const newStudent = new Student(req.body);
     await newStudent.save();
     res.status(201).json(newStudent);
