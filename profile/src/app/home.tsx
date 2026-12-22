@@ -4,210 +4,267 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Image,
   ScrollView,
+  StatusBar,
 } from 'react-native';
 
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function HomeScreen() {
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.container}
-    >
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" />
 
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.logo}>🎓 ADMIN PORTAL</Text>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
 
-        <Text style={styles.subtitle}>
-          Manage student information easily and efficiently.
+        {/* Header */}
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.headerSmall}>STUDENT PROFILE</Text>
+            <Text style={styles.headerTitle}>Admin Dashboard</Text>
+          </View>
+
+          <View style={styles.adminIcon}>
+            <Ionicons
+              name="person"
+              size={25}
+              color="#263B68"
+            />
+          </View>
+        </View>
+
+        {/* Welcome Card */}
+        <View style={styles.welcomeCard}>
+          <View style={styles.welcomeText}>
+            <Text style={styles.welcomeSmall}>WELCOME BACK!</Text>
+            <Text style={styles.welcomeTitle}>
+              Manage Your{'\n'}Students Easily
+            </Text>
+            <Text style={styles.welcomeDescription}>
+              Organize and manage student profiles
+              in one place.
+            </Text>
+          </View>
+
+          <Ionicons
+            name="school"
+            size={85}
+            color="#D8D9F0"
+          />
+        </View>
+
+        {/* Section Heading */}
+        <Text style={styles.sectionTitle}>
+          Student Management
         </Text>
-      </View>
 
-      {/* Student Image */}
-      <Image
-        source={{
-          uri: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900',
-        }}
-        style={styles.banner}
-        resizeMode="cover"
-      />
+        <Text style={styles.sectionSubtitle}>
+          Choose an option to continue
+        </Text>
 
-      {/* Services */}
-      <Text style={styles.sectionTitle}>
-        Explore Services
-      </Text>
+        {/* Add Student */}
+        <TouchableOpacity
+          style={styles.optionCard}
+          activeOpacity={0.8}
+          onPress={() => router.push('/add')}
+        >
+          <View style={styles.optionIcon}>
+            <Ionicons
+              name="person-add"
+              size={30}
+              color="#263B68"
+            />
+          </View>
 
-      {/* Add Student */}
-      <TouchableOpacity
-        style={styles.addCard}
-        onPress={() => router.push('/add')}
-        activeOpacity={0.8}
-      >
-        <View style={styles.addIcon}>
-          <Text style={styles.icon}>👨‍🎓</Text>
-        </View>
+          <View style={styles.optionText}>
+            <Text style={styles.optionTitle}>Add Student</Text>
+            <Text style={styles.optionDescription}>
+              Register a new student profile
+            </Text>
+          </View>
 
-        <View style={styles.cardText}>
-          <Text style={styles.cardTitle}>Add Students</Text>
-          <Text style={styles.cardSubtitle}>
-            Create and manage student profiles
-          </Text>
-        </View>
+          <Ionicons
+            name="chevron-forward"
+            size={24}
+            color="#263B68"
+          />
+        </TouchableOpacity>
 
-        <Text style={styles.arrow}>›</Text>
-      </TouchableOpacity>
+        {/* View Student */}
+        <TouchableOpacity
+          style={styles.optionCard}
+          activeOpacity={0.8}
+          onPress={() => router.push('/view')}
+        >
+          <View style={styles.optionIcon}>
+            <Ionicons
+              name="people"
+              size={30}
+              color="#263B68"
+            />
+          </View>
 
-      {/* View Student */}
-      <TouchableOpacity
-        style={styles.viewCard}
-        onPress={() => router.push('/view')}
-        activeOpacity={0.8}
-      >
-        <View style={styles.viewIcon}>
-          <Text style={styles.icon}>📚</Text>
-        </View>
+          <View style={styles.optionText}>
+            <Text style={styles.optionTitle}>View Students</Text>
+            <Text style={styles.optionDescription}>
+              View and manage student details
+            </Text>
+          </View>
 
-        <View style={styles.cardText}>
-          <Text style={styles.cardTitle}>View Students</Text>
-          <Text style={styles.cardSubtitle}>
-            View student profile information
-          </Text>
-        </View>
+          <Ionicons
+            name="chevron-forward"
+            size={24}
+            color="#263B68"
+          />
+        </TouchableOpacity>
 
-        <Text style={styles.arrow}>›</Text>
-      </TouchableOpacity>
+        {/* Footer */}
+        <Text style={styles.footer}>
+          STUDENT PROFILE MANAGEMENT SYSTEM
+        </Text>
 
-      {/* Footer */}
-      <Text style={styles.footer}>
-        Student Profile Management System
-      </Text>
-
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
+  container: {
     flex: 1,
-    backgroundColor: '#F0F8FF',
+    backgroundColor: '#171F3B',
   },
 
-  container: {
-    flexGrow: 1,
-    padding: 24,
-    paddingTop: 45,
+  scrollContent: {
+    padding: 22,
+    paddingTop: 35,
     paddingBottom: 30,
   },
 
   header: {
-    marginBottom: 22,
-  },
-
-  logo: {
-    color: '#3986C8',
-    fontSize: 13,
-    fontWeight: 'bold',
-    letterSpacing: 2,
-    marginBottom: 15,
-  },
-
-  title: {
-    color: '#173B5E',
-    fontSize: 30,
-    fontWeight: 'bold',
-    lineHeight: 39,
-  },
-
-  subtitle: {
-    color: '#71869A',
-    fontSize: 14,
-    marginTop: 10,
-  },
-
-  banner: {
-    width: '100%',
-    height: 205,
-    borderRadius: 22,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 30,
   },
 
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#173B5E',
-    marginBottom: 16,
+  headerSmall: {
+    fontSize: 11,
+    color: '#B9B8D8',
+    letterSpacing: 2,
+    fontWeight: '600',
   },
 
-  addCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#DCEEFF',
-    padding: 18,
-    borderRadius: 20,
-    marginBottom: 16,
-    elevation: 3,
-  },
-
-  viewCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E3F4FA',
-    padding: 18,
-    borderRadius: 20,
-    elevation: 3,
-  },
-
-  addIcon: {
-    width: 50,
-    height: 50,
-    backgroundColor: '#B9DCFA',
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  viewIcon: {
-    width: 50,
-    height: 50,
-    backgroundColor: '#BCE8F2',
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  icon: {
+  headerTitle: {
     fontSize: 25,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginTop: 6,
   },
 
-  cardText: {
+  adminIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 15,
+    backgroundColor: '#DCDCF0',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  welcomeCard: {
+    backgroundColor: '#344675',
+    borderRadius: 22,
+    padding: 20,
+    minHeight: 190,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 35,
+  },
+
+  welcomeText: {
+    flex: 1,
+  },
+
+  welcomeSmall: {
+    fontSize: 11,
+    color: '#D7D8F2',
+    letterSpacing: 1.5,
+    fontWeight: 'bold',
+  },
+
+  welcomeTitle: {
+    fontSize: 23,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginTop: 12,
+    lineHeight: 30,
+  },
+
+  welcomeDescription: {
+    fontSize: 12,
+    color: '#E0E1F0',
+    marginTop: 10,
+    lineHeight: 19,
+  },
+
+  sectionTitle: {
+    fontSize: 21,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
+
+  sectionSubtitle: {
+    fontSize: 13,
+    color: '#B9BBD0',
+    marginTop: 7,
+    marginBottom: 20,
+  },
+
+  optionCard: {
+    backgroundColor: '#E9E8F2',
+    borderRadius: 18,
+    padding: 16,
+    minHeight: 90,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+
+  optionIcon: {
+    width: 53,
+    height: 53,
+    borderRadius: 15,
+    backgroundColor: '#D5D7EA',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  optionText: {
     flex: 1,
     marginLeft: 15,
   },
 
-  cardTitle: {
+  optionTitle: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#173B5E',
+    color: '#263B68',
   },
 
-  cardSubtitle: {
-    fontSize: 12,
-    color: '#71869A',
+  optionDescription: {
+    fontSize: 11,
+    color: '#777B8D',
     marginTop: 5,
-  },
-
-  arrow: {
-    fontSize: 30,
-    color: '#3986C8',
   },
 
   footer: {
     textAlign: 'center',
-    color: '#91A9BE',
-    fontSize: 12,
-    marginTop: 30,
+    color: '#999DB8',
+    fontSize: 10,
+    letterSpacing: 1,
+    marginTop: 35,
   },
 });

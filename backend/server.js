@@ -80,18 +80,36 @@ app.post('/api/login', async (req, res) => {
 });
 // Visual Table View in Browser (http://localhost:5000/table)
 app.get('/table', async (req, res) => {
+  const defaultAvatar =
+    'data:image/svg+xml;utf8,' +
+    encodeURIComponent(
+'<svg xmlns="http://www.' + 'w3.org/2000/svg" viewBox="0 0 100 100">' +        '<rect width="100" height="100" fill="#f3f4f6"/>' +
+        '<circle cx="50" cy="36" r="18" fill="#d1d5db"/>' +
+        '<path d="M16 94c4-22 18-34 34-34s30 12 34 34z" fill="#d1d5db"/>' +
+      '</svg>'
+    );
+
   const students = await Student.find();
-  const rows = students.map(s => `
-    <tr>
-      <td><img src="${s.photo}" width="50" height="50" style="border-radius:50%;object-fit:cover"/></td>
-      <td>${s.name}</td>
-      <td>${s.roll}</td>
-      <td>${s.course}</td>
-      <td>${s.email}</td>
-      <td>${s.phone}</td>
-      <td>${s.username}</td>
-    </tr>
-  `).join('');
+  const rows = students.map(s => {
+    const raw = typeof s.photo === 'string' ? s.photo.trim() : '';
+    const hasPhoto =
+      raw.startsWith('/') ||
+      raw.startsWith('http') ||
+      raw.startsWith('data:image/');
+    const src = hasPhoto ? raw : defaultAvatar;
+
+    return `
+      <tr>
+        <td><img src="${src}" width="50" height="50" style="display:block;border-radius:50%;object-fit:cover" onerror="this.onerror=null;this.src='${defaultAvatar}'"/></td>
+        <td>${s.name ?? ''}</td>
+        <td>${s.roll ?? ''}</td>
+        <td>${s.course ?? ''}</td>
+        <td>${s.email ?? ''}</td>
+        <td>${s.phone ?? ''}</td>
+        <td>${s.username ?? ''}</td>
+      </tr>
+    `;
+  }).join('');
 
   res.send(`
     <h2 style="font-family:sans-serif">Student Database</h2>
@@ -103,4 +121,5 @@ app.get('/table', async (req, res) => {
     </table>
   `);
 });
+
 app.listen(5000, () => console.log('Server running on port 5000'));
